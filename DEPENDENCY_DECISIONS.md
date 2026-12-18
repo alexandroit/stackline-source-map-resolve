@@ -85,7 +85,7 @@ encoded run. Existing malformed-input/stress tests exercise only that runtime.
 Production installs have no dependency edges. Measured browser inputs and
 packed inventories exclude the fixtures and decoder package.
 
-The exception expires 2026-12-04 and requires exact baseline and decoder
+The exception expired 2026-12-04, was reviewed again on 2026-12-18 (see below), and requires exact baseline and decoder
 versions, decoder integrity, development-only paths, only the two reviewed
 advisories, no additional decoder consumers, no production dependencies, and
 no fixture browser material. Unknown advisories, paths, versions, graph
@@ -94,3 +94,18 @@ part of audit:all. The raw counts and accepted advisories remain visible.
 
 Browser build aliases now use published @stackline/path-browserify and
 @stackline/url 1.0.2; test-only @stackline/setimmediate also uses 1.0.2.
+
+## 2026-12-18 fixture-only advisory re-review
+
+The 2026-12 security maintenance briefly overrode the fixtures' decoder to
+0.5.1. Decoder 0.5.x is ESM-only, so the frozen 0.5.3/0.6.0 CommonJS oracles
+fail to load it (`decodeUriComponentLib is not a function`), which confirms the
+2026-11-04 decision. The override was removed and the hoisted development-only
+decoder stays at the exact reviewed 0.2.2 version and integrity.
+
+The raw development audit still reports exactly the two reviewed advisories
+(GHSA-qr28-fpjm-wq7f and GHSA-vcc3-ghjq-m6fr) through the decoder and its
+source-map-resolve parent. Production installs keep zero dependency edges and
+packed inventories still exclude the fixtures. The exception now expires
+2027-03-18; any other advisory, path, version or graph change still rejects
+the gate.

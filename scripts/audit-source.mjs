@@ -23,7 +23,7 @@ export function reviewBaselineAudit (audit, manifest, lock, browserInputs, today
     assert.equal(audit.metadata.vulnerabilities.total, 0)
     return []
   }
-  assert.ok(today <= '2026-12-04', 'Baseline exception expired; review advisories and fixture isolation again')
+  assert.ok(today <= '2027-03-18', 'Baseline exception expired; review advisories and fixture isolation again')
   for (const key of ['dependencies', 'optionalDependencies', 'peerDependencies']) {
     assert.equal(Object.keys(manifest[key] || {}).length, 0, 'Production graph must remain empty')
   }
@@ -91,6 +91,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   assert.equal(result.status, Object.keys(audit.vulnerabilities || {}).length ? 1 : 0, 'Audit status and findings disagree')
   const readJson = filename => JSON.parse(readFileSync(new URL(filename, root), 'utf8'))
   const exceptions = reviewBaselineAudit(audit, readJson('package.json'), readJson('package-lock.json'), readJson('build-evidence/browser-inputs.json'))
-  console.log(JSON.stringify({ rawAuditVulnerabilities: audit.metadata.vulnerabilities, reviewedFixtureAdvisories: exceptions, expires: exceptions.length ? '2026-12-04' : null }, null, 2))
+  console.log(JSON.stringify({ rawAuditVulnerabilities: audit.metadata.vulnerabilities, reviewedFixtureAdvisories: exceptions, expires: exceptions.length ? '2027-03-18' : null }, null, 2))
   if (exceptions.length) console.warn('Known vulnerable upstream comparison fixtures retained; production and measured browser bundles exclude them. Full development audit is not zero. See DEPENDENCY_DECISIONS.md.')
 }

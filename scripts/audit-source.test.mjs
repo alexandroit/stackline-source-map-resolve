@@ -38,5 +38,5 @@ for (const [name, mutate] of [
 }
 test('expires and requires a new review', () => {
   const d = fixture()
-  assert.throws(() => reviewBaselineAudit(d.audit, d.manifest, d.lock, d.inputs, '2026-12-05'), /expired/)
+  assert.throws(() => reviewBaselineAudit(d.audit, d.manifest, d.lock, d.inputs, '2027-03-19'), /expired/)
 })
